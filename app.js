@@ -4,82 +4,6 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const detailDialog = $('#detail-dialog');
 const photoDialog = $('#photo-dialog');
 const projects = {
- cooling: {
-  "label": "CLIENT-SPONSORED SCHOOL PROJECT · CRITICAL DESIGN REVIEW · NOVEMBER 2026",
-  "title": "Smart Water Cooling System",
-  "subtitle": "Tropic · Iron Range Engineering · August 2026 to Present",
-  "intro": "I’m a Student Engineer and Communication Lead on a five-person team evaluating compact water-cooling concepts for handheld bidet sprayers in Gulf Cooperation Council countries. Our Critical Design Review moves the comparison from background research to a shared design point, team modeling, and product benchmarks.",
-  "sections": [
-    [
-      "The design problem",
-      "Summer supply water can reach 50°C. We are comparing radiator, Peltier thermoelectric, and vapor-compression systems for a point-of-use unit beside a toilet. The client’s ideal mixed-water outlet is about 35°C for a 60-second use."
-    ],
-    [
-      "Design direction",
-      "The team is evaluating a 2-liter insulated cold-water store, chilled toward 13°C and mixed with the hot supply during use. The proposed design point uses about 1.3 GPM. These are design targets, not measured prototype performance. The package must fit within 35 × 25 × 14 cm."
-    ],
-    [
-      "Progress documented in the CDR",
-      [
-        "Developed team energy-balance and MATLAB/Simscape models to compare the three cooling concepts. Modeling was led by another team member; these are team results.",
-        "Benchmarked the concepts against eight existing products and prior project work.",
-        "Defined eight evaluation criteria: electrical safety, thermal performance, flow and plumbing integration, size, noise, recovery, manufacturing cost, and energy use.",
-        "Updated the weighted decision matrix and documented assumptions and information gaps that still affect the scores.",
-        "Use a shared equation reference sheet to keep temperatures, flow rates, stored volumes, and variables consistent across the team’s analysis."
-      ]
-    ],
-    [
-      "What the team models indicate",
-      "Under the report’s hot-summer assumptions, the tankless units that fit the size envelope do not provide enough cooling. Designs sized to meet the outlet target become too large, use too much power, or face start-up limitations. This supports investigating a stored-water approach that cools between uses. The 2-liter store-and-mix model still needs to be completed at the agreed design point."
-    ],
-    [
-      "How we compare concepts",
-      "The presentation uses a common comparison sequence: define the requirement, calculate or simulate performance, plan prototype checks, and compare the evidence. Prototype checks will examine cooling, flow, recovery, noise, and energy use under shared conditions; these checks are planned evaluation work."
-    ],
-    [
-      "My contributions",
-      [
-        "Researched cooling concepts and key components and compared options against client requirements using Excel.",
-        "Coordinate client and faculty-mentor meetings, prepare meeting agendas, and share requirements, feedback, and updates with the team.",
-        "Contributed to the team’s presentation materials."
-      ]
-    ],
-    [
-      "My next task",
-      "Confirm the design bathroom temperature, flow rate, and available electrical supply with Tropic. The report assigns this client clarification task to me for the final sprint."
-    ],
-    [
-      "Remaining team work",
-      [
-        "Finish the stored-water model with confirmed operating conditions and compare it with benchmarks.",
-        "Complete thermal mixing and log-mean temperature difference calculations to size a heat exchanger for the proposed package.",
-        "Develop the packaging/CAD model; the report’s detailed packaging section identifies this as future work.",
-        "Obtain stronger compressor and Peltier efficiency and noise data.",
-        "Rescore the decision matrix, check ranking sensitivity, and prepare the final recommendation and handoff package."
-      ]
-    ]
-  ],
-  "note": "Sources: Team Tropic Critical Design Review report and draft presentation, November 2026. Figures show team simulations, not physical test results. A final cooling concept has not yet been selected, and safety compliance has not been established.",
-  "figures": [
-    [
-      "tropic-outlet-temperature",
-      "Team model: tankless outlet temperature",
-      "The CDR compares modeled outlet temperatures as surrounding air temperature changes. The green band is the model’s 35–39°C comparison band. This tankless study is separate from the proposed 2-liter store-and-mix design."
-    ],
-    [
-      "tropic-size-power",
-      "Team model: size and electrical power",
-      "The CDR compares the volume and electrical input needed for tankless designs to reach 37°C. The shaded box represents the report’s size and power limits. Values depend on the stated assumptions."
-    ]
-  ],
-  "tags": [
-    "Excel decision matrix",
-    "Requirements review",
-    "Concept evaluation",
-    "Team thermal modeling",
-    "Product benchmarking"
-  ]
-},
  arduino: {
   label: 'CIRCUIT PROJECT · MY CONTRIBUTION', title: 'Arduino Sensor and Control Circuits', subtitle: 'Collaborative Arduino circuit project',
   intro: 'I worked from a partner’s initial circuit and Arduino code. My contribution focused on reviewing the existing work, organizing wiring, and investigating signals.',
@@ -209,7 +133,7 @@ const skills = {
         "Structural force calculations"
       ]
     ],
-    "proof": "Our cooling project uses team thermal models and concept comparisons to evaluate client requirements. I’m learning MATLAB and SolidWorks; the packaging model remains planned work.",
+    "proof": "Our cooling project used team thermal models and concept comparisons to evaluate client requirements. I’m learning MATLAB and SolidWorks.",
     "project": "cooling"
   },
   "test": {
@@ -326,6 +250,10 @@ function openDialog(dialog, trigger) {
  $('.dialog-close',dialog).focus();
 }
 function showProject(key,trigger) {
+ if (key === 'cooling') {
+  window.location.assign('design-portfolio.html#water-cooling');
+  return;
+ }
  const p=projects[key]; if(!p) return;
  $('#dialog-content').innerHTML=`<div class="dialog-body"><p class="eyebrow">${p.label}</p><h2 id="dialog-title">${p.title}</h2><div class="dialog-subtitle">${p.subtitle}</div><p>${p.intro}</p>${p.sections.map(([title,body])=>`<h3>${title}</h3>${Array.isArray(body)?`<ul>${body.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${body}</p>`}`).join('')}${p.figures?`<div class="project-figures">${p.figures.map(([src,title,caption])=>`<figure><h3>${title}</h3><img src="assets/${src}.webp" alt="${title}" loading="lazy"><figcaption>${caption}</figcaption></figure>`).join('')}</div>`:''}${p.photos?`<div class="dialog-photos">${p.photos.map(([src,caption])=>`<figure><img src="assets/${src}.webp" alt="${caption}" loading="lazy"><figcaption>${caption}</figcaption></figure>`).join('')}</div>`:''}<div class="callout">${p.note}</div><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
  openDialog(detailDialog,trigger);
@@ -333,7 +261,7 @@ function showProject(key,trigger) {
 }
 $$('[data-project]').forEach(b=>b.addEventListener('click',()=>showProject(b.dataset.project,b)));
 $('[data-overview]').addEventListener('click',event=>{
- $('#dialog-content').innerHTML=`<div class="dialog-body"><p class="eyebrow">QUICK INTRODUCTION</p><h2 id="dialog-title">Viet Trinh Nguyen</h2><p>I’m an industrial engineering student at Iron Range Engineering, Minnesota State University, Mankato. I’m interested in continuous improvement and interested in reducing wasted time, preventing mistakes, and making processes easier to follow.</p><div class="summary-points"><div><strong>What I study</strong><p>B.S. in Engineering, expected December 2028. Current GPA: 3.85. My ABET-accredited program combines mechanical and electrical studies, manufacturing processes, design, analysis, and industry-sponsored project work.</p></div><div><strong>What I’m working on</strong><p>A team cooling system study comparing three concepts using requirements, team thermal models, product benchmarks, and a weighted decision matrix. Packaging and the final recommendation are still in progress.</p></div><div><strong>Skills</strong><p>Excel decision matrices, circuit investigation, organized client communication, and reviewing and improving existing work.</p></div><div><strong>Availability</strong><p>An industrial or manufacturing engineering internship or co-op. I’m available full-time or part-time for internships and co-ops through my graduation in December 2028. I can work during the day for professional credit while taking technical classes at night on Zoom.</p></div></div><p>Away from engineering, I enjoy cooking Vietnamese food, making birthday cakes, and going to concerts.</p><a class="button gold" href="mailto:trinh.nguyen@ire.minnstate.edu">Email me ↗</a></div>`;
+ $('#dialog-content').innerHTML=`<div class="dialog-body"><p class="eyebrow">QUICK INTRODUCTION</p><h2 id="dialog-title">Viet Trinh Nguyen</h2><p>I’m an industrial engineering student at Iron Range Engineering, Minnesota State University, Mankato. I’m interested in continuous improvement and interested in reducing wasted time, preventing mistakes, and making processes easier to follow.</p><div class="summary-points"><div><strong>What I study</strong><p>B.S. in Engineering, expected December 2028. Current GPA: 3.85. My ABET-accredited program combines mechanical and electrical studies, manufacturing processes, design, analysis, and industry-sponsored project work.</p></div><div><strong>What I’m working on</strong><p>A team cooling system study comparing three concepts using requirements, team thermal models, product benchmarks, and a weighted decision matrix. Our team completed the concept comparison and recommended prototyping a thermoelectric system that cools stored water between uses.</p></div><div><strong>Skills</strong><p>Excel decision matrices, circuit investigation, organized client communication, and reviewing and improving existing work.</p></div><div><strong>Availability</strong><p>An industrial or manufacturing engineering internship or co-op. I’m available full-time or part-time for internships and co-ops through my graduation in December 2028. I can work during the day for professional credit while taking technical classes at night on Zoom.</p></div></div><p>Away from engineering, I enjoy cooking Vietnamese food, making birthday cakes, and going to concerts.</p><a class="button gold" href="mailto:trinh.nguyen@ire.minnstate.edu">Email me ↗</a></div>`;
  openDialog(detailDialog,event.currentTarget);detailDialog.scrollTop=0;
 });
 $$('dialog').forEach(dialog=>{
