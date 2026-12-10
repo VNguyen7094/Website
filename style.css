@@ -154,3 +154,30 @@
 .project-card-link:hover .case-card-action {
   text-decoration: underline;
 }
+
+.car-result-band,
+.car-build-gallery {
+  display: grid;
+  gap: 16px;
+}
+.car-result-band {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--blue-light);
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 26px);
+  margin: 0 0 28px;
+}
+.car-result-band dt { font-size: 14px; color: var(--muted); }
+.car-result-band dd {
+  margin: 2px 0 0;
+  color: var(--blue-dark);
+  font-size: clamp(23px, 4vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.car-build-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.car-build-gallery img { aspect-ratio: 4/3; object-fit: cover; }
+.car-build-gallery figure:first-child img { object-position: center 52%; }
+@media (max-width: 520px) {
+  .car-build-gallery { grid-template-columns: 1fr; }
+}
