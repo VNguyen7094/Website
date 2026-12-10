@@ -251,7 +251,7 @@ function openDialog(dialog, trigger) {
 }
 function showProject(key,trigger) {
  if (key === 'cooling') {
-  window.location.assign('design-portfolio.html#water-cooling');
+  window.location.assign('water-cooling.html');
   return;
  }
  const p=projects[key]; if(!p) return;

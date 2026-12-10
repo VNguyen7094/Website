@@ -3,133 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Viet Trinh Nguyen’s Bell Academy design portfolio: a balloon-powered car and an industry-sponsored water cooling concept study.">
-  <title>Bell Academy Design Portfolio | Viet Trinh Nguyen</title>
-  <link rel="stylesheet" href="style.css?v=project-cards">
+  <meta name="robots" content="noindex">
+  <title>Engineering Projects | Viet Trinh Nguyen</title>
+  <script>
+    const previousProjectLinks = new Map([
+      ['#balloon-car', 'balloon-car.html'],
+      ['#water-cooling', 'water-cooling.html']
+    ]);
+    window.location.replace(previousProjectLinks.get(window.location.hash) ?? 'index.html#projects');
+  </script>
 </head>
-<body class="design-page">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header design-header">
-    <a class="brand" href="index.html" aria-label="Viet Trinh Nguyen home">tn<span>ENGINEERING PORTFOLIO</span></a>
-    <a class="nav-contact" href="index.html#projects">All projects</a>
-  </header>
-  <main id="main" class="design-main">
-    <div class="design-intro">
-      <p class="eyebrow">IRON RANGE ENGINEERING · BELL ACADEMY</p>
-      <h1>Design <em>portfolio</em></h1>
-      <p>Two projects from Bell Academy, what I contributed, and how our teams made design decisions.</p>
-      <nav class="design-jump" aria-label="Design projects">
-        <a class="design-preview-card" href="#balloon-car" aria-labelledby="preview-car-title">
-          <div class="case-card-media balloon-card-art">
-            <img src="assets/balloon-car.webp" alt="Yellow balloon and craft-stick frame during the build">
-            <span class="case-card-result">14 ft traveled</span>
-          </div>
-          <div class="design-preview-copy">
-            <p class="eyebrow">TEAM DESIGN CHALLENGE</p>
-            <h2 id="preview-car-title">Balloon Powered Car</h2>
-            <p>Our car traveled 14 feet with an estimated materials cost of $3.36.</p>
-            <span class="case-card-action">Read case study</span>
-          </div>
-        </a>
-        <a class="design-preview-card" href="#water-cooling" aria-labelledby="preview-cooling-title">
-          <div class="case-card-media cooling-card-art">
-            <span class="case-card-result">3 concepts compared</span>
-            <div class="card-flow" aria-hidden="true">
-              <span>Cool stored water</span><span>Mix at the outlet</span>
-            </div>
-          </div>
-          <div class="design-preview-copy">
-            <p class="eyebrow">INDUSTRY DESIGN PROJECT</p>
-            <h2 id="preview-cooling-title">Smart Water Cooling System</h2>
-            <p>Our team compared three cooling concepts and recommended a thermoelectric prototype.</p>
-            <span class="case-card-action">Read case study</span>
-          </div>
-        </a>
-      </nav>
-    </div>
-
-    <article class="design-case" id="balloon-car" aria-labelledby="car-title">
-      <div class="design-case-heading">
-        <p class="eyebrow">TEAM DESIGN CHALLENGE · BELL ACADEMY</p>
-        <h2 id="car-title">Balloon Powered Car</h2>
-        <p>Our team had less than two days to design and build a car that could travel at least one foot under its own power and stay under a $20 materials limit.</p>
-      </div>
-      <div class="design-split">
-        <div class="design-copy">
-          <h3>My role</h3>
-          <p>I refined ideas proposed by teammates so we could make practical changes with the time and materials we had.</p>
-          <h3>What we built</h3>
-          <p>We used a craft-stick frame, skewer axles, straw sleeves, and 3D-printed wheels. Air escaped too quickly from the balloon’s wide opening, so we added a straw nozzle to aim the air backward and release it more steadily.</p>
-          <h3>Result and lesson</h3>
-          <p>Our car traveled <strong>14 feet</strong> under balloon power, exceeding the <strong>one-foot minimum</strong>. We finished the car and presentation by the deadline, and our bill of materials estimated <strong>$3.36</strong> in materials against a <strong>$20</strong> limit.</p>
-          <p>We came close to missing the deadline. On my next short build, I would assign owners early and leave time for repeatable tests before the design review.</p>
-        </div>
-        <figure class="design-media">
-          <img src="assets/balloon-car.webp" alt="Yellow balloon held above the lightweight frame of the Bell Academy balloon car during the build" width="637" height="890">
-          <figcaption>Photo from our Balloon Powered Car team presentation, taken during the build.</figcaption>
-        </figure>
-      </div>
-      <h3 class="design-subhead">Tools and principles</h3>
-      <dl class="design-methods">
-        <div><dt>Engineering design wheel</dt><dd>We used it to define the requirements, compare ideas, and refine the build as we learned.</dd></div>
-        <div><dt>3D printing and wheel design</dt><dd>Our team used printed wheels to get the size we needed without adding much material.</dd></div>
-        <div><dt>Thrust and friction</dt><dd>Newton’s third law explains the forward thrust from air leaving the nozzle. Straw sleeves helped the axles turn more freely.</dd></div>
-      </dl>
-    </article>
-
-    <article class="design-case" id="water-cooling" aria-labelledby="cooling-title">
-      <div class="design-case-heading">
-        <p class="eyebrow">INDUSTRY-SPONSORED STUDENT PROJECT · TROPIC</p>
-        <h2 id="cooling-title">Smart Water Cooling System</h2>
-        <p>Our five-person team compared three compact ways to cool water for a handheld bidet sprayer in homes where the summer water supply can become uncomfortably hot. The goal was to give Tropic an engineering recommendation for what to prototype next.</p>
-      </div>
-      <div class="design-split design-cooling">
-        <div class="design-copy">
-          <h3>My role</h3>
-          <p>As an Engineering Team Member and Communication Lead, I scheduled meetings, gathered client feedback, and shared requirements with the team. I researched cooling options and components, with an emphasis on Peltier modules, and used a weighted Excel matrix to compare options against the client’s criteria.</p>
-          <h3>What changed</h3>
-          <p>Our team’s analysis showed that cooling the full stream in real time would require too much cooling power for a compact unit. We instead modeled cooling a small volume of water between uses and mixing it with the warm supply when needed.</p>
-        </div>
-        <figure class="design-flow">
-          <div class="flow-diagram" aria-hidden="true">
-            <div class="flow-sources"><span>Warm supply</span><span>Pre-cooled water</span></div>
-            <div class="flow-merge"></div>
-            <div class="flow-node">Mix the two streams</div>
-            <div class="flow-stem"></div>
-            <div class="flow-node flow-output">Comfortable outlet water</div>
-          </div>
-          <figcaption>Concept diagram. The system cools stored water between uses, then blends it with the warm supply at the outlet.</figcaption>
-        </figure>
-      </div>
-
-      <h3 class="design-subhead">Results and value</h3>
-      <p>The team compared all three concepts under the same simulated operating conditions. The two active cooling concepts stayed in the modeled comfort range for about 68 seconds, compared with about 25 seconds for the radiator.</p>
-      <div class="design-table-wrap" tabindex="0" role="region" aria-label="Cooling simulation comparison">
-        <table class="design-table">
-          <caption>Team simulation results</caption>
-          <thead><tr><th scope="col">Concept</th><th scope="col">Time to cool the tank</th><th scope="col">Time in comfort range</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Vapor compression</th><td>42 min</td><td>About 68 sec</td></tr>
-            <tr><th scope="row">Peltier (thermoelectric)</th><td>73 min</td><td>About 68 sec</td></tr>
-            <tr><th scope="row">Radiator</th><td>Did not reach the target</td><td>About 25 sec</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>The compressor used about one-fifth as much electricity per modeled cycle as Peltier. The team recommended prototyping the Peltier concept because component research suggested it was more likely to fit the client’s cost goal. The comparison gives Tropic a clear trade-off to test between purchase cost, cooling speed, and energy use.</p>
-      <p class="design-note">These results came from team simulations. Physical performance, packaging, manufacturability, and safety still need to be verified before implementation.</p>
-
-      <h3 class="design-subhead">Tools and principles</h3>
-      <dl class="design-methods">
-        <div><dt>Excel decision matrix</dt><dd>I used client priorities to compare cooling concepts on criteria including performance, size, energy use, and cost.</dd></div>
-        <div><dt>Component research and benchmarking</dt><dd>I researched Peltier modules. The team used available products and datasheets to check whether our assumptions were reasonable.</dd></div>
-        <div><dt>MATLAB and Simscape</dt><dd>The team modeled the same use and cooling cycle for each concept so we could compare recovery and energy on equal terms.</dd></div>
-        <div><dt>Heat transfer and conservation of energy</dt><dd>The team estimated the cooling load and calculated how much cooled water to mix with the warm supply to reach the outlet target.</dd></div>
-      </dl>
-    </article>
+<body>
+  <main>
+    <h1>Engineering projects</h1>
+    <p>Open <a href="balloon-car.html">Balloon Powered Car</a>, <a href="water-cooling.html">Smart Water Cooling System</a>, or <a href="index.html#projects">view all projects</a>.</p>
   </main>
-  <footer class="design-footer">
-    <a href="index.html#projects">Back to all projects</a>
-    <p>Viet Trinh Nguyen · Iron Range Engineering</p>
-  </footer>
 </body>
 </html>
