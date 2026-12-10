@@ -92,10 +92,26 @@
   box-shadow: 0 1px 6px #13243e26;
 }
 .balloon-card-art {
-  background: #e5ebf5;
+  display: flex;
+  justify-content: center;
+  background: var(--blue-light);
 }
 .balloon-card-art img {
-  object-position: center 60%;
+  width: 64%;
+  object-position: center 59%;
+}
+.car-design-media {
+  display: grid;
+  gap: 22px;
+}
+.car-design-media .car-built-photo {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 59%;
+}
+.car-design-media .car-design-sketch {
+  background: white;
+  border: 1px solid var(--line);
 }
 .cooling-card-art {
   display: grid;
