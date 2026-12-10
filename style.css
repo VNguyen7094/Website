@@ -19,8 +19,6 @@
 .design-intro { padding: clamp(48px, 8vw, 98px) 0 42px; }
 .design-intro h1 { font-size: clamp(42px, 7vw, 84px); margin: 12px 0 14px; }
 .design-intro > p:not(.eyebrow), .design-case-heading > p:not(.eyebrow) { max-width: 67ch; color: var(--muted); font-size: 18px; }
-.design-jump { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.design-jump .button:not(.gold) { border: 1px solid var(--line); color: var(--blue-dark); }
 .design-case { margin: 0 0 40px; padding: clamp(22px, 4vw, 48px); border: 1px solid var(--line); border-radius: 16px; background: #fff; }
 .design-case-heading { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 26px; }
 .design-case-heading h2 { margin: 8px 0 12px; }
@@ -51,10 +49,6 @@
 .design-note { padding: 12px 16px; border-left: 3px solid var(--blue); background: var(--blue-light); }
 .design-footer { justify-content: space-between; gap: 16px; }
 .design-footer a { text-decoration: underline; }
-.cooling-card-art { justify-content: center; gap: 14px; background: var(--blue-light); color: var(--blue-dark); }
-.cooling-card-art strong { font-size: clamp(26px, 4vw, 43px); line-height: 1.15; }
-.cooling-card-art > span { font-size: 16px; }
-.balloon-card-art img { object-position: 50% 52%; }
 @media (max-width: 700px) {
   .design-main { width: min(100% - 26px, 1080px); }
   .design-split { grid-template-columns: 1fr; }
@@ -69,4 +63,114 @@
   .design-media, .design-flow, .design-methods, .design-table { break-inside: avoid; }
   .design-media img { max-height: 290px; }
   .design-page { color: #000; font-size: 11pt; line-height: 1.4; }
+}
+
+/* Clickable Bell Academy project cards */
+.design-jump {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 26px;
+}
+.design-preview-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.project-card-link,
+.design-preview-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.project-card-link:focus-visible,
+.design-preview-card:focus-visible {
+  outline-offset: -5px;
+}
+.design-project-card:hover,
+.design-preview-card:hover {
+  border-color: #9ab6e7;
+}
+.case-card-media {
+  position: relative;
+  aspect-ratio: 2.1;
+  overflow: hidden;
+}
+.case-card-result {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: white;
+  color: var(--blue-dark);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 1px 6px #13243e26;
+}
+.balloon-card-art {
+  background: #e5ebf5;
+}
+.balloon-card-art img {
+  object-position: center 60%;
+}
+.cooling-card-art {
+  display: grid;
+  place-items: center;
+  padding: 50px 16px 16px;
+  background: var(--blue-light);
+  color: var(--blue-dark);
+}
+.card-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.card-flow span {
+  position: relative;
+  background: #fff;
+  border: 1px solid #aac1e6;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.card-flow span:first-child::after {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 25px;
+  height: 2px;
+  background: #809cc3;
+  content: "";
+}
+.design-preview-copy {
+  padding: 20px;
+}
+.design-preview-copy h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(22px, 3vw, 30px);
+}
+.design-preview-copy > p:not(.eyebrow) {
+  margin: 0;
+  color: var(--muted);
+}
+.case-card-action {
+  display: block;
+  color: var(--blue-dark);
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+.project-card-link:hover .case-card-action,
+.design-preview-card:hover .case-card-action {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .design-jump {
+    grid-template-columns: 1fr;
+  }
 }
