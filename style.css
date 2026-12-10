@@ -181,3 +181,17 @@
 @media (max-width: 520px) {
   .car-build-gallery { grid-template-columns: 1fr; }
 }
+
+.cooling-visual img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.cooling-results-visual {
+  width: min(100%, 680px);
+  margin: 18px 0 22px;
+}
+@media print {
+  .cooling-visual { break-inside: avoid; }
+}
